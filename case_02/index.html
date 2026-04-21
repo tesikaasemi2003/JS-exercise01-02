@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS_Exercise_02</title>
+</head>
+<style>
+    .task2 {
+        background: #3a4a5a;
+        border-radius: 16px;
+        padding: 24px 50px 30px;
+        color: white;
+    }
+    .task2 h2 {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: normal;
+        letter-spacing: 1px;
+        margin-bottom: 40px;
+        color: #fff;
+    }
+    .q-area {
+        width: 100%;
+        position: relative;
+        height: 160px;
+    }
+    .enqueue-row {
+        position: absolute;
+        top: 0; left: 0;
+    }
+    .main-row {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 6px;
+        border-top: 2px solid #aaa;
+        border-bottom: 2px solid #aaa;
+        padding: 6px 0;
+        width: 100%;
+        justify-content: center;
+    }
+    .dequeue-row {
+        position: absolute;
+        bottom: 0; right: 0;
+    }
+    .block {
+        width: 80px;
+        height: 44px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .task2-controls {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 28px;
+    }
+</style>
+<body>
+<div class="task2">
+    <h2>Java Script Queue</h2>
+    <div class="q-area">
+        <div class="enqueue-row" id="enqRow"></div>
+        <div class="main-row"    id="mainRow"></div>
+        <div class="dequeue-row" id="deqRow"></div>
+    </div>
+    <div class="task2-controls">
+        <button class="btn btn-start" onclick="startQueue2()">Start</button>
+        <button class="btn btn-stop"  onclick="stopQueue2()">Stop</button>
+    </div>
+</div>
+
+
+
+<script>
+    var colorList = ["red", "green", "blue", "yellow", "pink", "violet"];
+    var timer2 = null;
+
+    function renderQueue2() {
+        document.getElementById("enqRow").innerHTML =
+            '<div class="block" style="background:' + colorList[0] + '"></div>';
+
+        var mainHTML = "";
+        for (var i = 1; i <= 4; i++) {
+            mainHTML += '<div class="block" style="background:' + colorList[i] + '"></div>';
+        }
+        document.getElementById("mainRow").innerHTML = mainHTML;
+
+        document.getElementById("deqRow").innerHTML =
+            '<div class="block" style="background:' + colorList[5] + '"></div>';
+    }
+
+    function tickQueue2() {
+        // EXACT same logic as Task 1
+        colorList.unshift(colorList.pop());
+        renderQueue2();
+    }
+
+    function startQueue2() { if (!timer2) timer2 = setInterval(tickQueue2, 800); }
+    function stopQueue2()  { clearInterval(timer2); timer2 = null; }
+
+    renderQueue2();
+    startQueue2();
+</script>
+</body>
+</html>
